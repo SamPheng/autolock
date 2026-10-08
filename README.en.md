@@ -25,7 +25,7 @@ Dark Catppuccin Mocha theme, easy on the eyes:
 | Language | Rust (Edition 2024) |
 | GUI | eframe 0.33 / egui |
 | Tray | tray-icon |
-| Platform API | winapi |
+| Platform API | windows-sys 0.61 |
 
 ## Requirements
 

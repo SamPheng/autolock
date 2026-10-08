@@ -25,7 +25,7 @@
 | 语言 | Rust (Edition 2024) |
 | GUI | eframe 0.33 / egui |
 | 托盘 | tray-icon |
-| 平台 API | winapi |
+| 平台 API | windows-sys 0.61 |
 
 ## 系统要求
 
