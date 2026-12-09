@@ -1,31 +1,28 @@
 # AutoLock
 
-A Windows auto-screen-lock tool built with Rust and eframe. Clean UI, silent background operation.
+A Windows auto-screen-lock tool built with Rust and native Win32. It has a small standard interface, stays in the system tray, and requires no additional runtime.
 
 ## Features
 
-- **Timed Lock** — Custom countdown duration, auto-lock when time's up
-- **System Tray** — Close window to minimize to tray; double-click tray icon to restore
-- **Live Countdown** — Remaining time and progress bar; green when running, red when stopped
-- **Auto Reset on Unlock** — Detects system unlock events and resets the timer automatically
-- **Autostart** — Timer begins on launch, no manual action needed
+- **Timed Lock** — Choose 1–999 minutes and lock the screen when the countdown expires
+- **System Tray** — Close or minimize the window to the tray; double-click the tray icon to restore
+- **Live Countdown** — Shows remaining time, a progress bar, and percentage
+- **Restart on Unlock** — Restarts the full configured duration after unlock unless the timer was manually stopped; a manually stopped timer stays stopped
+- **Starts Timing on Launch** — Automatically starts a 25-minute countdown when the application launches
 
 ## UI
 
-Dark Catppuccin Mocha theme, easy on the eyes:
-
-- Title: soft blue
-- Countdown running: soft green / stopped: soft red
-- Interactive controls: sapphire feedback
+The application uses standard Windows windows, buttons, input fields, and progress bars. It follows system fonts and DPI settings and does not use a separate GUI framework or custom dark theme.
 
 ## Tech Stack
 
 | Item | Tech |
 |------|------|
 | Language | Rust (Edition 2024) |
-| GUI | eframe 0.33 / egui |
-| Tray | tray-icon |
+| GUI | Native Win32 windows, controls, and message loop |
+| System Tray | `Shell_NotifyIconW` |
 | Platform API | windows-sys 0.61 |
+| Build Resources | winres 0.1 (icon, version info, Common Controls v6 manifest) |
 
 ## Requirements
 
@@ -50,31 +47,44 @@ Download from [Gitee Releases](https://gitee.com/SamPheng/autolock/releases).
 
 ## Usage
 
-1. Launch — auto-starts a 25-minute countdown
-2. Change duration in the input field (1–999 min) and click "Start"
-3. Click "Stop" to pause while running
-4. Closing the window minimizes to tray; timer keeps running
-5. Double-click tray icon or right-click → "Show Window" to restore
-6. Right-click tray → "Quit" to exit
+1. Launch the app; a 25-minute countdown starts automatically
+2. After stopping, change the duration (1–999 minutes) and click "Start" to begin a full countdown
+3. Click "Stop" during a countdown to end it; starting again does not resume the remaining time
+4. Closing or minimizing the window hides it in the system tray while the app keeps running
+5. Double-click the tray icon or right-click → "Show Window" to restore the interface
+6. Right-click the tray icon and choose "Quit" to exit
+
+The app does not register itself for automatic startup. To launch it at sign-in, add its shortcut to the Windows Startup folder yourself.
 
 ## Project Structure
 
 ```
 autolock/
 ├── src/
-│   ├── main.rs        # Entry: window config, visual style, tray icon, font loading
-│   ├── app.rs         # GUI: countdown display, time input, action buttons
-│   ├── timer.rs       # Timer: timing, callbacks, background check thread
-│   ├── platform.rs    # Platform: lock trigger, lock detection, session monitor, window restore
-│   └── icon.ico       # App icon
-├── build.rs           # Windows resource embedding
+│   ├── main.rs        # Entry point and single-instance lifetime
+│   ├── app.rs         # Native windows, controls, message loop, timer UI, tray
+│   ├── timer.rs       # Pure countdown state machine and unlock reset rules
+│   ├── platform.rs    # Lock trigger, single instance, named events, sessions, fallback detection
+│   └── icon.ico       # Application icon
+├── build.rs           # Windows resources and application manifest
 └── Cargo.toml
 ```
+
+## Development and Verification
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets
+cargo test
+cargo build --release
+```
+
+Unit tests cover the countdown state machine, unlock rules, and minute input parsing. Window visibility, tray behavior, real lock/unlock, and DPI still require manual regression testing.
 
 ## Notes
 
 - Windows only
-- Recommended: add to startup for best experience
+- No data collection, uploads, or network requests
 
 ## License
 
