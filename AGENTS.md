@@ -126,7 +126,7 @@
 
 - **仓库与提交约定**：
   - 远程 `https://gitee.com/SamPheng/autolock`（Gitee，不是 GitHub），
-    默认分支 **`master`**（不是 `main`）。
+    默认分支 **`main`**（不是 `master`）。
   - **提交信息沿用现有的自由中文描述风格**，不要引入约定式提交
     （Conventional Commits）。现有风格如"解决最小化之后双击打开慢的问题"、
     "修改窗口检测逻辑，不再依赖窗口标题来检测，修复最小化后无法显示窗口的错误"。
