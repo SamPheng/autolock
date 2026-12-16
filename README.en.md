@@ -27,7 +27,7 @@ The application uses standard Windows windows, buttons, input fields, and progre
 ## Requirements
 
 - Windows 10/11
-- Rust 1.85+ (Edition 2024)
+- Stable Rust (Edition 2024; no minimum supported version is promised)
 
 ## Installation
 

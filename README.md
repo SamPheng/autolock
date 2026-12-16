@@ -27,7 +27,7 @@
 ## 系统要求
 
 - Windows 10/11
-- Rust 1.85+（Edition 2024）
+- Rust 稳定版（Edition 2024，不承诺最低支持版本）
 
 ## 安装
 
