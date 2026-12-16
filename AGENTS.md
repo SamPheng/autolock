@@ -140,7 +140,6 @@
     `codegen-units = 1` + **`panic = "abort"`**——`panic = "abort"`
     意味着没有栈展开，**不要依赖 `catch_unwind` 做错误恢复**。
   - dev profile 为 `opt-level = 1`。
-  - `.vscode/` 内有 lldb 调试配置与 `cargo build` 任务。
 
 - **文档索引**：
   - `README.md` — 中文说明：功能特性、界面、技术栈、安装、项目结构
